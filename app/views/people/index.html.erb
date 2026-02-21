@@ -1,0 +1,56 @@
+<div class="mb-8 flex items-center justify-between">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900">People</h1>
+    <p class="text-gray-600">View and manage all your contacts</p>
+  </div>
+  <% if configured? %>
+    <%= link_to "+ New Person", new_person_path, class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+  <% end %>
+</div>
+
+<% if @people.any? %>
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Phone</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @people.each do |person| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 text-sm text-gray-900">
+              <strong><%= person["name"] || "Unnamed" %></strong>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-600">
+              <% if person["email"].present? %>
+                <%= link_to person["email"], "mailto:#{person["email"]}", class: "text-blue-600 hover:underline" %>
+              <% else %>
+                <span class="text-gray-500">N/A</span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-600">
+              <%= person["phone"] || "—" %>
+            </td>
+            <td class="px-6 py-4 text-sm">
+              <%= link_to "View", person_path(person["id"]), class: "text-blue-600 hover:underline" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="bg-white rounded-lg shadow p-12 text-center">
+    <h3 class="text-lg font-medium text-gray-900 mb-2">No people yet</h3>
+    <p class="text-gray-600 mb-6">Start by creating your first contact</p>
+    <% if configured? %>
+      <%= link_to "+ Add First Person", new_person_path, class: "inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" %>
+    <% else %>
+      <p class="text-sm text-gray-500">Configure your Pipedrive credentials first</p>
+    <% end %>
+  </div>
+<% end %>

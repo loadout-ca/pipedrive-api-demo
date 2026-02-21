@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Pipedrive API Demo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <%= render "shared/navbar" %>
+    
+    <div class="min-h-screen bg-gray-50">
+      <%= render "shared/alerts" %>
+      
+      <main class="container mx-auto px-4 py-8">
+        <%= yield %>
+      </main>
+    </div>
+    
+    <%= render "shared/footer" %>
+  </body>
+</html>

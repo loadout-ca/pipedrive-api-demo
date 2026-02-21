@@ -1,0 +1,79 @@
+<div class="max-w-2xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Create New Deal</h1>
+    <p class="text-gray-600">Add a new deal to your Pipedrive account</p>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow p-8">
+    <%= form_with model: @deal, url: deals_path, method: :post, local: true do |f| %>
+      <div class="mb-6">
+        <label for="deal_title" class="block text-sm font-medium text-gray-700 mb-2">
+          Deal Title <span class="text-red-600">*</span>
+        </label>
+        <%= f.text_field "title", 
+            placeholder: "e.g., Enterprise Package Deal",
+            class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+            required: true %>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="deal_value" class="block text-sm font-medium text-gray-700 mb-2">
+            Deal Value
+          </label>
+          <%= f.number_field "value", 
+              placeholder: "0.00",
+              step: :any,
+              class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        </div>
+        
+        <div>
+          <label for="deal_currency" class="block text-sm font-medium text-gray-700 mb-2">
+            Currency
+          </label>
+          <%= f.select "currency", 
+              ["USD", "EUR", "GBP", "CAD", "AUD"],
+              { selected: "USD" },
+              class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="deal_person_id" class="block text-sm font-medium text-gray-700 mb-2">
+            Person
+          </label>
+          <%= f.select "person_id", 
+              @people.map { |p| [p["name"] || "Unnamed", p["id"]] },
+              { include_blank: "Select a person..." },
+              class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        </div>
+        
+        <div>
+          <label for="deal_org_id" class="block text-sm font-medium text-gray-700 mb-2">
+            Organization
+          </label>
+          <%= f.select "org_id", 
+              @organizations.map { |o| [o["name"] || "Unnamed", o["id"]] },
+              { include_blank: "Select an organization..." },
+              class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        </div>
+      </div>
+      
+      <div class="mb-6">
+        <label for="deal_status" class="block text-sm font-medium text-gray-700 mb-2">
+          Status
+        </label>
+        <%= f.select "status", 
+            ["open", "won", "lost", "pending"],
+            { selected: "open" },
+            class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      </div>
+      
+      <div class="flex gap-4">
+        <%= f.submit "Create Deal", class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+        <%= link_to "Cancel", deals_path, class: "px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50" %>
+      </div>
+    <% end %>
+  </div>
+</div>

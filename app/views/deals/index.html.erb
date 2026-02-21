@@ -1,0 +1,68 @@
+<div class="mb-8 flex items-center justify-between">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900">Deals</h1>
+    <p class="text-gray-600">View and manage all your Pipedrive deals</p>
+  </div>
+  <% if configured? %>
+    <%= link_to "+ New Deal", new_deal_path, class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+  <% end %>
+</div>
+
+<% if @deals.any? %>
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Title</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Value</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @deals.each do |deal| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 text-sm text-gray-900">
+              <strong><%= deal["title"] || "Untitled" %></strong>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">
+              <% if deal["value"].present? %>
+                <%= format_currency(deal["value"], deal["currency"] || "USD") %>
+              <% else %>
+                <span class="text-gray-500">N/A</span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-sm">
+              <span class="px-3 py-1 rounded-full text-xs font-medium
+                <% case deal["status"]
+                   when "open" %>
+                     bg-blue-100 text-blue-800
+                <% when "won" %>
+                     bg-green-100 text-green-800
+                <% when "lost" %>
+                     bg-red-100 text-red-800
+                <% else %>
+                     bg-gray-100 text-gray-800
+                <% end %>">
+                <%= deal["status"]&.titleize %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm">
+              <%= link_to "View", deal_path(deal["id"]), class: "text-blue-600 hover:underline" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="bg-white rounded-lg shadow p-12 text-center">
+    <h3 class="text-lg font-medium text-gray-900 mb-2">No deals yet</h3>
+    <p class="text-gray-600 mb-6">Start by creating your first deal</p>
+    <% if configured? %>
+      <%= link_to "+ Create First Deal", new_deal_path, class: "inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" %>
+    <% else %>
+      <p class="text-sm text-gray-500">Configure your Pipedrive credentials first</p>
+    <% end %>
+  </div>
+<% end %>

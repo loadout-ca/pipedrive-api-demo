@@ -1,0 +1,88 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+  <p class="text-gray-600">Welcome to the Pipedrive API Demo Application</p>
+</div>
+
+<% unless configured? %>
+  <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold text-blue-900 mb-2">🔧 Setup Required</h2>
+    <p class="text-blue-800 mb-4">
+      To get started, you need to configure your Pipedrive API credentials.
+    </p>
+    <%= link_to "Configure Pipedrive API", configuration_path, class: "inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" %>
+  </div>
+<% end %>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <div class="bg-white rounded-lg shadow p-6">
+    <div class="text-gray-600 text-sm font-medium mb-2">Total Deals</div>
+    <div class="text-3xl font-bold text-blue-600"><%= @total_deals %></div>
+    <%= link_to "View All", deals_path, class: "text-blue-600 hover:underline text-sm mt-2 inline-block" %>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow p-6">
+    <div class="text-gray-600 text-sm font-medium mb-2">Total People</div>
+    <div class="text-3xl font-bold text-green-600"><%= @total_people %></div>
+    <%= link_to "View All", people_path, class: "text-green-600 hover:underline text-sm mt-2 inline-block" %>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow p-6">
+    <div class="text-gray-600 text-sm font-medium mb-2">Total Organizations</div>
+    <div class="text-3xl font-bold text-purple-600"><%= @total_organizations %></div>
+    <%= link_to "View All", organizations_path, class: "text-purple-600 hover:underline text-sm mt-2 inline-block" %>
+  </div>
+</div>
+
+<% if configured? %>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-lg shadow">
+      <div class="border-b border-gray-200 p-6">
+        <h2 class="text-lg font-semibold text-gray-900">Recent Deals</h2>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <% if @deals.any? %>
+          <% @deals.limit(5).each do |deal| %>
+            <div class="p-6 hover:bg-gray-50">
+              <h3 class="font-medium text-gray-900"><%= link_to deal["title"] || "Untitled", deal_path(deal["id"]), class: "text-blue-600 hover:underline" %></h3>
+              <p class="text-sm text-gray-600 mt-1">
+                <% if deal["value"].present? %>
+                  Value: <%= format_currency(deal["value"], deal["currency"] || "USD") %>
+                <% end %>
+              </p>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="p-6 text-gray-500">No deals found. <%= link_to "Create one", new_deal_path, class: "text-blue-600 hover:underline" %></div>
+        <% end %>
+      </div>
+      <div class="bg-gray-50 p-6 border-t border-gray-200">
+        <%= link_to "View All Deals →", deals_path, class: "text-blue-600 hover:underline text-sm" %>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow">
+      <div class="border-b border-gray-200 p-6">
+        <h2 class="text-lg font-semibold text-gray-900">Recent People</h2>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <% if @people.any? %>
+          <% @people.limit(5).each do |person| %>
+            <div class="p-6 hover:bg-gray-50">
+              <h3 class="font-medium text-gray-900"><%= link_to person["name"] || "Unnamed", person_path(person["id"]), class: "text-blue-600 hover:underline" %></h3>
+              <p class="text-sm text-gray-600 mt-1">
+                <% if person["email"].present? %>
+                  <%= link_to person["email"], "mailto:#{person["email"]}", class: "text-blue-600 hover:underline" %>
+                <% end %>
+              </p>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="p-6 text-gray-500">No people found. <%= link_to "Add one", new_person_path, class: "text-blue-600 hover:underline" %></div>
+        <% end %>
+      </div>
+      <div class="bg-gray-50 p-6 border-t border-gray-200">
+        <%= link_to "View All People →", people_path, class: "text-blue-600 hover:underline text-sm" %>
+      </div>
+    </div>
+  </div>
+<% end %>

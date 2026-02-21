@@ -1,0 +1,60 @@
+<div class="max-w-2xl mx-auto">
+  <%= link_to "← Back to People", people_path, class: "text-blue-600 hover:underline mb-4 inline-block" %>
+  
+  <div class="bg-white rounded-lg shadow p-8">
+    <div class="mb-6">
+      <h1 class="text-3xl font-bold text-gray-900"><%= @person["name"] %></h1>
+      <p class="text-gray-600 mt-1">Person ID: <%= @person["id"] %></p>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-6 mb-6">
+      <div>
+        <h3 class="text-sm font-medium text-gray-700 mb-1">Email</h3>
+        <% if @person["email"].present? %>
+          <%= link_to @person["email"], "mailto:#{@person["email"]}", class: "text-blue-600 hover:underline text-lg" %>
+        <% else %>
+          <p class="text-gray-500">N/A</p>
+        <% end %>
+      </div>
+      
+      <div>
+        <h3 class="text-sm font-medium text-gray-700 mb-1">Phone</h3>
+        <p class="text-lg text-gray-900"><%= @person["phone"] || "N/A" %></p>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-200 pt-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Details</h2>
+      
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-600">Organization ID</p>
+          <p class="text-gray-900 font-medium"><%= @person["org_id"] || "N/A" %></p>
+        </div>
+        
+        <div>
+          <p class="text-sm text-gray-600">Active Flag</p>
+          <p class="text-gray-900 font-medium"><%= @person["active_flag"] ? "Yes" : "No" %></p>
+        </div>
+        
+        <% if @person["add_time"].present? %>
+          <div>
+            <p class="text-sm text-gray-600">Created</p>
+            <p class="text-gray-900 font-medium"><%= format_date(Time.parse(@person["add_time"])) %></p>
+          </div>
+        <% end %>
+        
+        <% if @person["update_time"].present? %>
+          <div>
+            <p class="text-sm text-gray-600">Updated</p>
+            <p class="text-gray-900 font-medium"><%= format_date(Time.parse(@person["update_time"])) %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-200 mt-6 pt-6">
+      <%= link_to "← Back to People", people_path, class: "text-blue-600 hover:underline" %>
+    </div>
+  </div>
+</div>
